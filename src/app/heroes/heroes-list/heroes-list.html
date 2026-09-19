@@ -1,5 +1,55 @@
+<!-- <p>heroes-list works!</p>  tenemos enlace de eventos y bidireccional-->
 <div class="card">
-  <card-head>
-    <h1>Heroes dragon ball</h1>
-  </card-head>
+  <div class="card-head">
+    <h1>HEROES DRAGON BOLL Z</h1>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-2">Filtrar por:</div>
+        <div class="col-md-4">
+          <input
+            [(ngModel)]="listFilter"
+            type="text"
+            class="form-control"
+            placeholder="Ingrese nombre del Heroe"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <h3>Filtro:{{ listFilter }}</h3>
+        </div>
+      </div>
+      <div class="table-reponsive">
+        <table class="table table-striped" *ngIf="heroes.length > 0">
+          <thead>
+            <tr>
+              <th button (click)="showImage()" class="btn btn-primary">
+                {{ muestraImage ? 'Ocultar' : 'Muestra' }}Imagen <button></button>
+              </th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Raza</th>
+              <th>Ki</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let heroe of heroes">
+              <td>
+                <img
+                  *ngIf="muestraImage"
+                  [src]="heroe.imagen"
+                  [style.width.px]="imageWidth"
+                  [style.margin.px]="imageMargin"
+                />
+              </td>
+              <td>{{ heroe.nombre }}</td>
+              <td>{{ heroe.descripcion }}</td>
+              <td>{{ heroe.race }}</td>
+              <td>{{ heroe.ki }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
