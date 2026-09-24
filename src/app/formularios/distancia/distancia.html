@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documento</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <!-- Columna Izquierda: Formulario -->
+        <div class="col-6">
+          <div class="mb-3">
+            <form>
+              <div class="form-group pt-4">
+                <label for="num1">Número 1:</label>
+                <input
+                  [(ngModel)]="num1"
+                  name="num1"
+                  type="text"
+                  class="form-control"
+                  id="num1"
+                  placeholder="Ingrese número 1"
+                />
+              </div>
+              <div class="form-group pt-4">
+                <label for="num2">Número 2:</label>
+                <input
+                  [(ngModel)]="num2"
+                  name="num2"
+                  type="text"
+                  class="form-control"
+                  id="num2"
+                  placeholder="Ingrese número 2"
+                />
+              </div>
+              <br />
+
+              <!-- RADIO BUTTONS: type="radio" hace que solo se elija uno -->
+              <div class="form-check mt-3">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="triangulo"
+                  id="radTriangulo"
+                />
+                <label class="form-check-label" for="radTriangulo">Triangulo</label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="cuadrado"
+                  id="radCuadrado"
+                />
+                <label class="form-check-label" for="radCuadrado">Cuadrado</label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="circulo"
+                  id="radCirculo"
+                />
+                <label class="form-check-label" for="radCirculo">Circulo</label>
+              </div>
+
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="pentagono"
+                  id="radPenta"
+                />
+                <label class="form-check-label" for="radPenta">Pentagono</label>
+              </div>
+
+              <br />
+              <!-- botón adaptado -->
+              <button (click)="calcularDistancia()" type="button" class="btn btn-danger">
+                Calcular Area
+              </button>
+            </form>
+          </div>
+          <div class="col-6">
+            <h3>Resultado: {{ resultado }}</h3>
+            <!--interpolamos-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

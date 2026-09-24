@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documento</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <!-- Columna Izquierda: Formulario -->
+        <div class="col-6">
+          <div class="mb-3">
+            <form>
+              <!-- Punto 1 -->
+              <div class="form-group pt-4">
+                <label for="x1">X1:</label>
+                <input
+                  [(ngModel)]="x1"
+                  name="x1"
+                  type="text"
+                  class="form-control"
+                  id="x1"
+                  placeholder="Ingrese X1"
+                />
+              </div>
+              <div class="form-group pt-2">
+                <label for="y1">Y1:</label>
+                <input
+                  [(ngModel)]="y1"
+                  name="y1"
+                  type="text"
+                  class="form-control"
+                  id="y1"
+                  placeholder="Ingrese Y1"
+                />
+              </div>
+
+              <!-- Punto 2 -->
+              <div class="form-group pt-4">
+                <label for="x2">X2:</label>
+                <input
+                  [(ngModel)]="x2"
+                  name="x2"
+                  type="text"
+                  class="form-control"
+                  id="x2"
+                  placeholder="Ingrese X2"
+                />
+              </div>
+              <div class="form-group pt-2">
+                <label for="y2">Y2:</label>
+                <input
+                  [(ngModel)]="y2"
+                  name="y2"
+                  type="text"
+                  class="form-control"
+                  id="y2"
+                  placeholder="Ingrese Y2"
+                />
+              </div>
+              <br />
+
+              <!-- RADIO BUTTONS: type="radio" hace que solo se elija uno -->
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="distancia"
+                  id="radDistancia"
+                />
+                <label class="form-check-label" for="radDistancia">Pentagono (Distancia)</label>
+              </div>
+
+              <br />
+              <!-- botón adaptado -->
+              <button (click)="calcularDistancia()" type="button" class="btn btn-danger">
+                Calcular Distancia
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Resultado movido aquí para que no rompa el diseño -->
+        <div class="col-6">
+          <h3 class="pt-4">Resultado: {{ resultado }}</h3>
+          <!--interpolamos-->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
