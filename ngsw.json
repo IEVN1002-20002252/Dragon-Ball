@@ -1,7 +1,7 @@
 {
   "configVersion": 1,
-  "timestamp": 1795798215170,
-  "index": "C:/Program Files/Git/Dragon-Ball/index.html",
+  "timestamp": 1795799251588,
+  "index": "./index.html",
   "assetGroups": [
     {
       "name": "app",
@@ -11,11 +11,11 @@
         "ignoreVary": true
       },
       "urls": [
-        "C:/Program Files/Git/Dragon-Ball/favicon.ico",
-        "C:/Program Files/Git/Dragon-Ball/index.html",
-        "C:/Program Files/Git/Dragon-Ball/main-JHBPYBNP.js",
-        "C:/Program Files/Git/Dragon-Ball/scripts-3XTIANUT.js",
-        "C:/Program Files/Git/Dragon-Ball/styles-A46BHRQ7.css"
+        "./favicon.ico",
+        "./index.html",
+        "./main-JHBPYBNP.js",
+        "./scripts-3XTIANUT.js",
+        "./styles-A46BHRQ7.css"
       ],
       "patterns": []
     },
@@ -27,21 +27,21 @@
         "ignoreVary": true
       },
       "urls": [
-        "C:/Program Files/Git/Dragon-Ball/assets/icons/icon-192x192.png",
-        "C:/Program Files/Git/Dragon-Ball/assets/icons/icon-512x512.png"
+        "./assets/icons/icon-192x192.png",
+        "./assets/icons/icon-512x512.png"
       ],
       "patterns": []
     }
   ],
   "dataGroups": [],
   "hashTable": {
-    "C:/Program Files/Git/Dragon-Ball/assets/icons/icon-192x192.png": "68a948d3e290cb8c5784ba13a513cf0086526ded",
-    "C:/Program Files/Git/Dragon-Ball/assets/icons/icon-512x512.png": "e5f4c8d8242e311eb95658c69c5778064b21acd7",
-    "C:/Program Files/Git/Dragon-Ball/favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
-    "C:/Program Files/Git/Dragon-Ball/index.html": "f26ab5734e1682d6a3c6989e8e2855986d925bbf",
-    "C:/Program Files/Git/Dragon-Ball/main-JHBPYBNP.js": "76bebfd8c8b38998299c70e4c0fc9fca31a09681",
-    "C:/Program Files/Git/Dragon-Ball/scripts-3XTIANUT.js": "0a32f1af52cc19a4f70366a3cd813ef5bc19ea49",
-    "C:/Program Files/Git/Dragon-Ball/styles-A46BHRQ7.css": "8a274367e4a5ad7198f6fd2ea8db313fbc660145"
+    "./assets/icons/icon-192x192.png": "68a948d3e290cb8c5784ba13a513cf0086526ded",
+    "./assets/icons/icon-512x512.png": "e5f4c8d8242e311eb95658c69c5778064b21acd7",
+    "./favicon.ico": "9c39f434fe1261f68c5e3eefdf734630d99c5670",
+    "./index.html": "6d4d0e99dca80fc341d87f9185d47399d331d812",
+    "./main-JHBPYBNP.js": "76bebfd8c8b38998299c70e4c0fc9fca31a09681",
+    "./scripts-3XTIANUT.js": "0a32f1af52cc19a4f70366a3cd813ef5bc19ea49",
+    "./styles-A46BHRQ7.css": "8a274367e4a5ad7198f6fd2ea8db313fbc660145"
   },
   "navigationUrls": [
     {
