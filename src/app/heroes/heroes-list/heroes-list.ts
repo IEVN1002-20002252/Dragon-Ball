@@ -1,53 +1,76 @@
-import { Component } from '@angular/core';
-import { iHeroes } from '../heroes'; //se transporta aca
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { iHeroes } from '../heroes';
+
+interface ApiCharacter {
+  id: number;
+  name: string;
+  ki: string;
+  maxKi: string;
+  race: string;
+  gender: string;
+  description: string;
+  image: string;
+  affiliation: string;
+  deletedAt: string | null;
+}
+
+interface ApiResponse {
+  items?: ApiCharacter[];
+}
 
 @Component({
-  selector: 'app-heroes-list', //enlace de dato bidireccional
+  selector: 'app-heroes-list',
   standalone: false,
   styleUrl: './heroes-list.css',
   templateUrl: './heroes-list.html',
 })
-export class HeroesList {
+export class HeroesList implements OnInit {
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+
   imageWidth: number = 40;
   imageMargin: number = 2;
   muestraImage: boolean = true;
   listFilter: string = '';
+  cargando: boolean = true;
 
-  showImage(): void {
-    this.muestraImage = !this.muestraImage; //funcion que niega enlace de evento
+  heroes: iHeroes[] = [];
+
+  ngOnInit(): void {
+    this.obtenerHeroes();
   }
 
-  heroes: iHeroes[] = [
-    //coloco i y me da la opcion de la variable
-    {
-      imagen: 'https://dragonball-api.com/characters/goku_normal.webp',
-      nombre: 'Goku',
-      descripcion: 'Kamehameha',
-      race: 'Saiyan',
-      ki: 8500000,
-    },
-    {
-      imagen: 'https://dragonball-api.com/characters/vegeta_normal.webp',
-      nombre: 'Vegeta',
-      descripcion: 'Garlik-Ho',
-      race: 'Sayan',
-      ki: 8400000,
-    },
-    {
-      imagen: 'https://dragonball-api.com/characters/bulma.webp',
-      nombre: 'Bulma',
-      descripcion: 'Cientifica',
-      race: 'Humano',
-      ki: 100,
-    },
-    {
-      imagen: 'https://dragonball-api.com/characters/Androide_18_Artwork.webp',
-      nombre: 'Andriode 18',
-      descripcion: 'Bola aurea',
-      race: 'Androide',
-      ki: 1800000,
-    },
-  ];
-}
+  showImage(): void {
+    this.muestraImage = !this.muestraImage;
+  }
 
-//temas enlace de eventos y evento de datos
+  obtenerHeroes(): void {
+    this.cargando = true;
+    this.http
+      .get<ApiResponse | ApiCharacter[]>('https://dragonball-api.com/api/characters?limit=100')
+      .subscribe({
+        next: (respuesta) => {
+          const lista = Array.isArray(respuesta) ? respuesta : respuesta?.items ?? [];
+          this.heroes = lista.map((personaje) => ({
+            id: personaje.id,
+            imagen: personaje.image,
+            nombre: personaje.name,
+            descripcion: personaje.description || 'Sin descripción',
+            race: personaje.race,
+            ki: Number(String(personaje.ki).replace(/\./g, '')) || 0,
+            maxKi: personaje.maxKi,
+            gender: personaje.gender,
+            affiliation: personaje.affiliation,
+          }));
+          this.cargando = false;
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Error al cargar los personajes:', err);
+          this.cargando = false;
+          this.cdr.detectChanges();
+        },
+      });
+  }
+}

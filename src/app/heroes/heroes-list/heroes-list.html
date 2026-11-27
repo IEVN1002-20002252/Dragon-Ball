@@ -1,55 +1,64 @@
-<!-- <p>heroes-list works!</p>  tenemos enlace de eventos y bidireccional-->
-<div class="card">
-  <div class="card-head">
-    <h1>HEROES DRAGON BOLL Z</h1>
-    <div class="card-body">
-      <div class="row">
-        <div class="col-md-2">Filtrar por:</div>
-        <div class="col-md-4">
-          <input
-            [(ngModel)]="listFilter"
-            type="text"
-            class="form-control"
-            placeholder="Ingrese nombre del Heroe"
-          />
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-6">
-          <h3>Filtro:{{ listFilter }}</h3>
-        </div>
-      </div>
-      <div class="table-reponsive">
-        <table class="table table-striped" *ngIf="heroes.length > 0">
-          <thead>
-            <tr>
-              <th button (click)="showImage()" class="btn btn-primary">
-                {{ muestraImage ? 'Ocultar' : 'Muestra' }}Imagen <button></button>
-              </th>
-              <th>Nombre</th>
-              <th>Descripción</th>
-              <th>Raza</th>
-              <th>Ki</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let heroe of heroes | heroesFilter: listFilter">
-              <td>
-                <img
-                  *ngIf="muestraImage"
-                  [src]="heroe.imagen"
-                  [style.width.px]="imageWidth"
-                  [style.margin.px]="imageMargin"
-                />
-              </td>
-              <td>{{ heroe.nombre }}</td>
-              <td>{{ heroe.descripcion }}</td>
-              <td>{{ heroe.race }}</td>
-              <td>{{ heroe.ki }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+<div class="mt-3">
+  <h2>Personajes de Dragon Ball</h2>
+
+  <div class="mb-3">
+    <label for="filtro" class="form-label">Filtrar por nombre:</label>
+    <input
+      id="filtro"
+      type="text"
+      class="form-control"
+      [(ngModel)]="listFilter"
+      placeholder="Escribe un nombre..."
+    />
   </div>
+
+  <button type="button" class="btn btn-primary mb-3" (click)="showImage()">
+    {{ muestraImage ? 'Ocultar' : 'Mostrar' }} imagen
+  </button>
+
+  @if (cargando) {
+    <p>Cargando personajes desde la API...</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Raza</th>
+            <th>Género</th>
+            <th>Afiliación</th>
+            <th>Ki</th>
+            <th>Max Ki</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (hero of heroes | heroesFilter: listFilter; track hero.id) {
+            <tr>
+              <td>{{ hero.id }}</td>
+              <td>
+                @if (muestraImage) {
+                  <img
+                    [src]="hero.imagen"
+                    [alt]="hero.nombre"
+                    [style.width.px]="imageWidth"
+                    [style.margin.px]="imageMargin"
+                  />
+                }
+              </td>
+              <td>{{ hero.nombre }}</td>
+              <td>{{ hero.descripcion }}</td>
+              <td>{{ hero.race }}</td>
+              <td>{{ hero.gender }}</td>
+              <td>{{ hero.affiliation }}</td>
+              <td>{{ hero.ki }}</td>
+              <td>{{ hero.maxKi }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>

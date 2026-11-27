@@ -1,7 +1,8 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-//nueva referencia
-import { FormsModule } from '@angular/forms'; //formulario de template
+import { provideHttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { ServiceWorkerModule } from '@angular/service-worker';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { HeroesList } from './heroes/heroes-list/heroes-list';
@@ -12,10 +13,16 @@ import { Figuras } from './formularios/figuras/figuras';
 
 @NgModule({
   declarations: [App, HeroesList, HeroesFilterPipe, OperasBas, Distancia, Figuras],
-  imports: [BrowserModule, AppRoutingModule, FormsModule], //colocar siempre
-  providers: [provideBrowserGlobalErrorListeners()],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
+  ],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
   bootstrap: [App],
 })
 export class AppModule {}
-
-//aqui registramos los componentes adicionales

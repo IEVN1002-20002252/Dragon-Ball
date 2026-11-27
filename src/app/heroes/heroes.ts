@@ -1,7 +1,11 @@
 export interface iHeroes {
-  imagen: String;
-  nombre: String;
-  descripcion: String;
-  race: String;
+  id: number;
+  imagen: string;
+  nombre: string;
+  descripcion: string;
+  race: string;
   ki: number;
+  maxKi: string;
+  gender: string;
+  affiliation: string;
 }

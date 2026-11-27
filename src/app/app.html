@@ -1,31 +1,34 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<div class="container mt-3">
+  <div class="mb-3">
+    <button type="button" class="btn btn-success" (click)="instalarApp()">
+      Descargar / Instalar aplicación
+    </button>
+  </div>
 
-    <title>Document</title>
-  </head>
-  <body>
-    <div class="container"></div>
-    <div class="row"></div>
+  @if (esIos) {
+    <div class="alert alert-info mb-3">
+      En iPhone/iPad (Safari): toca <strong>Compartir</strong> y luego <strong>Agregar a inicio</strong> para instalar la app.
+    </div>
+  }
 
-    <!--
-    
-    <h1>PWA IEVN1002</h1>
-    <h2>{{ titulo }}</h2>
-    <div>la suma de 2+2 es {{ 2 + 2 }}//genrerara la suma dentro de los bigotes</div>
-    <div>el doble de 3 es {{ duplicaNumero(3) }}</div>
-    <div>{{ pelicula.titulo | uppercase }}</div>
-    <div>{{ pelicula.anio }}</div>
-    <div>{{ pelicula.genero }}</div>
-    <div>{{ pelicula.fechaLanzamiento }}</div>
-    <div>{{ pelicula.precio | currency }}</div>
-    <hr />
-    
-    <app-heroes-list />-->
-    <app-operas-bas></app-operas-bas><!--agregamos operacion-->
-    <app-distancia> </app-distancia>
-    <app-figuras> </app-figuras>
-  </body>
-</html>
+  <div class="row">
+    <app-heroes-list></app-heroes-list>
+  </div>
+</div>
+
+<!--
+<h1>PWA IEVN1002</h1>
+<h2>{{ titulo }}</h2>
+<div>la suma de 2+2 es {{ 2 + 2 }}//genrerara la suma dentro de los bigotes</div>
+<div>el doble de 3 es {{ duplicaNumero(3) }}</div>
+<div>{{ pelicula.titulo | uppercase }}</div>
+<div>{{ pelicula.anio }}</div>
+<div>{{ pelicula.genero }}</div>
+<div>{{ pelicula.fechaLanzamiento }}</div>
+<div>{{ pelicula.precio | currency }}</div>
+<hr />
+
+<app-operas-bas></app-operas-bas>
+<app-distancia></app-distancia>
+<app-figuras></app-figuras>
+-->

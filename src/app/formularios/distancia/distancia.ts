@@ -6,24 +6,21 @@ import { Component } from '@angular/core';
   templateUrl: './distancia.html',
 })
 export class Distancia {
-  num1: string = '';
-  num2: string = '';
-  operacion: string = 'triangulo'; //creamos la variable operacion para las condicionales
+  x1: string = '';
+  y1: string = '';
+  x2: string = '';
+  y2: string = '';
   resultado: number = 0;
 
   calcularDistancia(): void {
-    const n1 = parseInt(this.num1) || 0;
-    const n2 = parseInt(this.num2) || 0;
+    const pX1 = parseFloat(this.x1) || 0;
+    const pY1 = parseFloat(this.y1) || 0;
+    const pX2 = parseFloat(this.x2) || 0;
+    const pY2 = parseFloat(this.y2) || 0;
 
-    // Dependiendo de la operación seleccionada, hacemos un cculo diferente
-    if (this.operacion === 'triangulo') {
-      this.resultado = (n1 * n2) / 2;
-    } else if (this.operacion === 'rectangulo') {
-      this.resultado = n1 * n2;
-    } else if (this.operacion === 'circulo') {
-      this.resultado = 3.1416 * n1 ** 2;
-    } else if (this.operacion === 'pentagono') {
-      this.resultado = (n2 * n2) / 2;
-    }
+    const difX = pX2 - pX1;
+    const difY = pY2 - pY1;
+
+    this.resultado = Math.sqrt(difX ** 2 + difY ** 2); //usamos sqr para hacer raiz cuadrada
   }
 }

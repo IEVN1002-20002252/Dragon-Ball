@@ -3,90 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documento</title>
+    <title>Área de Figuras</title>
   </head>
   <body>
     <div class="container">
-      <div class="row">
-        <!-- Columna Izquierda: Formulario -->
+      <div class="row pt-4">
+        <!-- Columna Izquierda Formulario -->
         <div class="col-6">
           <div class="mb-3">
             <form>
-              <!-- Punto 1 -->
-              <div class="form-group pt-4">
-                <label for="x1">X1:</label>
+              <div class="form-group pt-2">
+                <label for="num1">Número 1 (Base / Lado / Radio / Perímetro):</label>
                 <input
-                  [(ngModel)]="x1"
-                  name="x1"
+                  [(ngModel)]="num1"
+                  name="num1"
                   type="text"
                   class="form-control"
-                  id="x1"
-                  placeholder="Ingrese X1"
+                  id="num1"
+                  placeholder="Ingrese dato 1"
                 />
               </div>
               <div class="form-group pt-2">
-                <label for="y1">Y1:</label>
+                <label for="num2">Número 2 (Altura / Apotema [En circulo no ingrese dato]):</label>
                 <input
-                  [(ngModel)]="y1"
-                  name="y1"
+                  [(ngModel)]="num2"
+                  name="num2"
                   type="text"
                   class="form-control"
-                  id="y1"
-                  placeholder="Ingrese Y1"
-                />
-              </div>
-
-              <!-- Punto 2 -->
-              <div class="form-group pt-4">
-                <label for="x2">X2:</label>
-                <input
-                  [(ngModel)]="x2"
-                  name="x2"
-                  type="text"
-                  class="form-control"
-                  id="x2"
-                  placeholder="Ingrese X2"
-                />
-              </div>
-              <div class="form-group pt-2">
-                <label for="y2">Y2:</label>
-                <input
-                  [(ngModel)]="y2"
-                  name="y2"
-                  type="text"
-                  class="form-control"
-                  id="y2"
-                  placeholder="Ingrese Y2"
+                  id="num2"
+                  placeholder="Ingrese dato 2"
                 />
               </div>
               <br />
 
-              <!-- RADIO BUTTONS: type="radio" hace que solo se elija uno -->
+              <!-- RADIO BUTTONS -->
+              <div class="form-check mt-3">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="triangulo"
+                  id="radTriangulo"
+                />
+                <label class="form-check-label" for="radTriangulo">Triángulo</label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="cuadrado"
+                  id="radCuadrado"
+                />
+                <label class="form-check-label" for="radCuadrado">Cuadrado / Rectángulo</label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  [(ngModel)]="operacion"
+                  name="operacion"
+                  value="circulo"
+                  id="radCirculo"
+                />
+                <label class="form-check-label" for="radCirculo">Círculo</label>
+              </div>
+
               <div class="form-check mb-3">
                 <input
                   class="form-check-input"
                   type="radio"
                   [(ngModel)]="operacion"
                   name="operacion"
-                  value="distancia"
-                  id="radDistancia"
+                  value="pentagono"
+                  id="radPenta"
                 />
-                <label class="form-check-label" for="radDistancia">Pentagono (Distancia)</label>
+                <label class="form-check-label" for="radPenta">Pentágono</label>
               </div>
 
               <br />
-              <!-- botón adaptado -->
-              <button (click)="calcularDistancia()" type="button" class="btn btn-danger">
-                Calcular Distancia
+              <button (click)="calcularArea()" type="button" class="btn btn-warning">
+                Calcular Área
               </button>
             </form>
           </div>
         </div>
 
-        <!-- Columna Derecha: Resultado movido aquí para que no rompa el diseño -->
-        <div class="col-6">
-          <h3 class="pt-4">Resultado: {{ resultado }}</h3>
-          <!--interpolamos-->
+        <!-- Columna Derecha: Resultado -->
+        <div class="col-6 pt-4">
+          <h3>Resultado: {{ resultado }}</h3>
         </div>
       </div>
     </div>

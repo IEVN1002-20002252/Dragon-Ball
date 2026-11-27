@@ -6,28 +6,23 @@ import { Component } from '@angular/core';
   templateUrl: './figuras.html',
 })
 export class Figuras {
-  // Coordenadas del Punto 1
-  x1: string = '';
-  y1: string = '';
-
-  // Coordenadas del Punto 2
-  x2: string = '';
-  y2: string = '';
-
-  operacion: string = 'distancia'; //creamos la variable operacion para las condicionales
+  num1: string = '';
+  num2: string = '';
+  operacion: string = 'triangulo';
   resultado: number = 0;
 
-  // Se elimina la palabra 'function' y se nombra igual que en el (click) del HTML
-  calcularDistancia(): void {
-    // Los cálculos (const) van DENTRO del método
-    const pX1 = parseInt(this.x1) || 0;
-    const pY1 = parseInt(this.y1) || 0;
-    const pX2 = parseInt(this.x2) || 0;
-    const pY2 = parseInt(this.y2) || 0;
+  calcularArea(): void {
+    const n1 = parseFloat(this.num1) || 0;
+    const n2 = parseFloat(this.num2) || 0;
 
-    const difX = pX2 - pX1;
-    const difY = pY2 - pY1;
-
-    this.resultado = Math.sqrt(difX ** 2 + difY ** 2);
+    if (this.operacion === 'triangulo') {
+      this.resultado = (n1 * n2) / 2;
+    } else if (this.operacion === 'cuadrado') {
+      this.resultado = n1 * n2;
+    } else if (this.operacion === 'circulo') {
+      this.resultado = 3.1416 * (n1 * n1);
+    } else if (this.operacion === 'pentagono') {
+      this.resultado = (n1 * n2) / 2;
+    }
   }
 }
