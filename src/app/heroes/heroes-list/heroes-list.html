@@ -1,64 +1,139 @@
-<div class="mt-3">
-  <h2>Personajes de Dragon Ball</h2>
+<div class="db-wrapper">
+  <!-- Encabezado Hero -->
+  <header class="db-hero text-center">
+    <div class="container">
+      <div class="db-badge mb-2">UNIVERSO DRAGON BALL • PWA</div>
+      <h1 class="db-title">Guerreros Z &amp; Personajes</h1>
+      <p class="db-subtitle">
+        Explora niveles de poder, razas y afiliaciones directamente desde la API oficial
+      </p>
 
-  <div class="mb-3">
-    <label for="filtro" class="form-label">Filtrar por nombre:</label>
-    <input
-      id="filtro"
-      type="text"
-      class="form-control"
-      [(ngModel)]="listFilter"
-      placeholder="Escribe un nombre..."
-    />
-  </div>
+      <!-- Barra de búsqueda y controles -->
+      <div class="db-controls row g-3 justify-content-center align-items-center mt-3">
+        <div class="col-12 col-md-6 col-lg-5">
+          <div class="db-search-box">
+            <i class="fa fa-search db-search-icon"></i>
+            <input
+              id="filtro"
+              type="text"
+              class="form-control db-input"
+              [(ngModel)]="listFilter"
+              placeholder="Buscar personaje (ej. Goku, Vegeta, Freezer)..."
+            />
+            @if (listFilter) {
+              <button
+                type="button"
+                class="db-clear-btn"
+                (click)="listFilter = ''"
+                title="Limpiar búsqueda"
+              >
+                <i class="fa fa-times"></i>
+              </button>
+            }
+          </div>
+        </div>
 
-  <button type="button" class="btn btn-primary mb-3" (click)="showImage()">
-    {{ muestraImage ? 'Ocultar' : 'Mostrar' }} imagen
-  </button>
-
-  @if (cargando) {
-    <p>Cargando personajes desde la API...</p>
-  } @else {
-    <div class="table-responsive">
-      <table class="table table-bordered table-striped">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Imagen</th>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Raza</th>
-            <th>Género</th>
-            <th>Afiliación</th>
-            <th>Ki</th>
-            <th>Max Ki</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (hero of heroes | heroesFilter: listFilter; track hero.id) {
-            <tr>
-              <td>{{ hero.id }}</td>
-              <td>
-                @if (muestraImage) {
-                  <img
-                    [src]="hero.imagen"
-                    [alt]="hero.nombre"
-                    [style.width.px]="imageWidth"
-                    [style.margin.px]="imageMargin"
-                  />
-                }
-              </td>
-              <td>{{ hero.nombre }}</td>
-              <td>{{ hero.descripcion }}</td>
-              <td>{{ hero.race }}</td>
-              <td>{{ hero.gender }}</td>
-              <td>{{ hero.affiliation }}</td>
-              <td>{{ hero.ki }}</td>
-              <td>{{ hero.maxKi }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+        <div class="col-auto">
+          <button
+            type="button"
+            class="btn db-btn-toggle"
+            (click)="showImage()"
+          >
+            <i class="fa" [class.fa-eye-slash]="muestraImage" [class.fa-eye]="!muestraImage"></i>
+            {{ muestraImage ? 'Ocultar imágenes' : 'Mostrar imágenes' }}
+          </button>
+        </div>
+      </div>
     </div>
-  }
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container py-4">
+    @if (cargando) {
+      <div class="db-loader text-center py-5">
+        <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;"></div>
+        <p class="mt-3 text-light fw-semibold">Reuniendo las Esferas del Dragón...</p>
+      </div>
+    } @else {
+      <!-- Contador de resultados -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <span class="db-counter">
+          Mostrando <strong>{{ (heroes | heroesFilter: listFilter).length }}</strong> personajes
+        </span>
+      </div>
+
+      <!-- Grid de Tarjetas -->
+      @if ((heroes | heroesFilter: listFilter).length === 0) {
+        <div class="db-empty text-center py-5">
+          <i class="fa fa-exclamation-circle fa-3x text-warning mb-3"></i>
+          <h4>No se encontraron guerreros con "{{ listFilter }}"</h4>
+          <p class="text-secondary">Intenta con otro nombre como Gohan, Piccolo o Cell.</p>
+        </div>
+      } @else {
+        <div class="row g-4">
+          @for (hero of heroes | heroesFilter: listFilter; track hero.id) {
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+              <article class="db-card h-100">
+                <!-- Cabecera de tarjeta con ID y Raza -->
+                <div class="db-card-top">
+                  <span class="db-id">#{{ hero.id }}</span>
+                  <span class="db-race-tag">{{ hero.race || 'Desconocida' }}</span>
+                </div>
+
+                <!-- Contenedor de Imagen -->
+                @if (muestraImage) {
+                  <div class="db-img-stage">
+                    <div class="db-aura"></div>
+                    <img
+                      [src]="hero.imagen"
+                      [alt]="hero.nombre"
+                      class="db-character-img"
+                      loading="lazy"
+                    />
+                  </div>
+                }
+
+                <!-- Cuerpo de datos -->
+                <div class="db-card-body">
+                  <h3 class="db-char-name">{{ hero.nombre }}</h3>
+                  <div class="db-affiliation">
+                    <i class="fa fa-shield me-1"></i>
+                    {{ hero.affiliation || 'Sin afiliación' }} • {{ hero.gender || 'N/A' }}
+                  </div>
+
+                  <!-- Niveles de Ki -->
+                  <div class="db-ki-box">
+                    <div class="db-ki-row">
+                      <span class="db-ki-label">KI BASE</span>
+                      <span class="db-ki-value">{{ hero.ki | number }}</span>
+                    </div>
+                    <div class="db-ki-row">
+                      <span class="db-ki-label">KI MÁXIMO</span>
+                      <span class="db-ki-max">{{ hero.maxKi || 'Desconocido' }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Descripción resumida con opción de expandir -->
+                  <p
+                    class="db-desc"
+                    [class.db-desc-expanded]="selectedHeroId === hero.id"
+                  >
+                    {{ hero.descripcion }}
+                  </p>
+
+                  <button
+                    type="button"
+                    class="btn db-btn-more w-100 mt-auto"
+                    (click)="toggleDescripcion(hero.id)"
+                  >
+                    {{ selectedHeroId === hero.id ? 'Ver menos' : 'Leer historia completa' }}
+                  </button>
+                </div>
+              </article>
+            </div>
+          }
+        </div>
+      }
+    }
+  </main>
 </div>

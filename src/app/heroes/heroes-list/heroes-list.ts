@@ -29,11 +29,10 @@ export class HeroesList implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
 
-  imageWidth: number = 40;
-  imageMargin: number = 2;
   muestraImage: boolean = true;
   listFilter: string = '';
   cargando: boolean = true;
+  selectedHeroId: number | null = null;
 
   heroes: iHeroes[] = [];
 
@@ -43,6 +42,10 @@ export class HeroesList implements OnInit {
 
   showImage(): void {
     this.muestraImage = !this.muestraImage;
+  }
+
+  toggleDescripcion(id: number): void {
+    this.selectedHeroId = this.selectedHeroId === id ? null : id;
   }
 
   obtenerHeroes(): void {
